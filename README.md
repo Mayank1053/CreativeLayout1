@@ -1,16 +1,115 @@
-# React + Vite
+# Creative Layout — Architecture & Construction Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A bespoke portfolio website for **Creative Layout**, an architecture and construction studio led by Ar. Prashant Ambilkar. This application showcases projects, details the studio's process, and manages client enquiries through a secure admin dashboard.
 
-Currently, two official plugins are available:
+![Project Preview](/public/logo.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🏗️ Tech Stack
 
-## React Compiler
+**Frontend**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19** (Vite)
+- **CSS3** (Custom "Quiet Monumentalism" Design System)
+- **React Router v7**
 
-## Expanding the ESLint configuration
+**Backend**
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Node.js & Express**
+- **PostgreSQL** (via `pg` driver)
+- **Multer** (Image Uploads)
+- **Nodemailer** (Email Notifications)
+- **JWT** (Authentication)
+
+## ✨ Key Features
+
+- **Cinematic Frontend**: Immersive animations, responsive layout, and a premium "dark mode" aesthetic.
+- **Dynamic Portfolio**: Filterable project gallery with detailed view pages.
+- **Admin Dashboard**:
+  - Secure Login (JWT + Rate Limiting).
+  - **Project Management**: Create, Edit, Delete projects with multi-image uploads.
+  - **Enquiry Management**: View and manage contact form submissions.
+- **Contact System**: Public contact form with automatic email notifications to the admin.
+
+## 🚀 Getting Started
+
+### 1. Prerequisites
+
+- Node.js (v18+)
+- PostgreSQL Database (Local or Cloud like Neon/Supabase)
+
+### 2. Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+# Backend Server
+PORT=5000
+VITE_API_URL=http://localhost:5000
+
+# Database (PostgreSQL)
+DATABASE_URL=postgresql://user:password@localhost:5432/creativelayout
+
+# Authentication (Admin)
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD_HASH=... # Generate using bcrypt
+JWT_SECRET=your_super_secret_key
+
+# Email (Nodemailer)
+EMAIL_SERVICE=gmail
+EMAIL_USER=your_email@gmail.com
+EMAIL_PASS=your_app_password
+EMAIL_TO=recipient@example.com
+```
+
+### 3. Installation
+
+```bash
+# Install dependencies for both client and server
+npm install
+```
+
+### 4. Database Setup
+
+The server automatically initializes the necessary tables (`projects`, `enquiries`, `users`) on the first run via `server/db.js`. Ensure your `DATABASE_URL` is correct.
+
+### 5. Running the Application
+
+You need to run both the backend server and the frontend client.
+
+```bash
+# Terminal 1: Start Backend
+npm run server
+# Runs on http://localhost:5000
+
+# Terminal 2: Start Frontend
+npm run dev
+# Runs on http://localhost:5173
+```
+
+## 📂 Project Structure
+
+```
+├── public/              # Static assets (favicons, logos)
+├── server/              # Backend Logic
+│   ├── routes/          # API Endpoints (Auth, Projects, Enquiries)
+│   ├── db.js            # Database connection & Init
+│   ├── email.js         # Nodemailer setup
+│   └── index.js         # Server entry point
+├── src/                 # React Frontend
+│   ├── components/      # Reusable UI (Navbar, Cards, etc.)
+│   ├── pages/
+│   │   ├── admin/       # Protected Admin Pages
+│   │   └── ...          # Public Pages (Home, Projects, etc.)
+│   ├── api.js           # Axios instance & API calls
+│   └── index.css        # Global variables & Typography
+└── uploads/             # Directory for uploaded project images
+```
+
+## 🛡️ Admin Access
+
+Access the admin panel at `/admin/login`.
+Default credentials should be set in your `.env` file.
+
+---
+
+**Creative Layout** — _Designing spaces that endure._
