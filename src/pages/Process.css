@@ -1,0 +1,117 @@
+/* ── Process Page ───────────────────────────── */
+
+.process-page__header {
+  padding: calc(var(--nav-height) + var(--space-2xl)) 0 var(--space-xl);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.process-page__header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.process-page__subtitle {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  max-width: 500px;
+}
+
+/* Timeline */
+.process-timeline {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.process-step {
+  display: flex;
+  gap: var(--space-lg);
+  position: relative;
+}
+
+.process-step + .process-step {
+  margin-top: var(--space-xl);
+}
+
+/* Marker */
+.process-step__marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.process-step__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--accent-gold);
+  border-radius: 50%;
+  color: var(--accent-gold);
+  font-size: 1.2rem;
+  background: var(--bg-deep);
+  position: relative;
+  z-index: 2;
+}
+
+.process-step__line {
+  width: 1px;
+  flex: 1;
+  background: linear-gradient(to bottom, var(--accent-gold), var(--border));
+  margin-top: 0.5rem;
+}
+
+/* Content */
+.process-step__number {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent-gold);
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+.process-step__title {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.process-step__desc {
+  font-size: 0.95rem;
+  color: var(--text-body);
+  line-height: 1.8;
+}
+
+/* Closing */
+.process-closing__inner {
+  text-align: center;
+  padding: var(--space-xl);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.process-closing__inner h2 {
+  margin-bottom: var(--space-sm);
+}
+
+.process-closing__inner p {
+  color: var(--text-body);
+  margin: 0 auto;
+  max-width: 480px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .process-step {
+    gap: var(--space-md);
+  }
+
+  .process-step__icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}

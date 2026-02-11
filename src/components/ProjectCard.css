@@ -1,0 +1,66 @@
+/* ── ProjectCard ─────────────────────────────── */
+
+.project-card {
+  display: block;
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-card__image-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.project-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.project-card:hover .project-card__image {
+  transform: scale(1.05);
+}
+
+.project-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 15, 30, 0.6) 0%,
+    transparent 50%
+  );
+}
+
+.project-card__info {
+  padding: var(--space-md);
+}
+
+.project-card__category {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.project-card__title {
+  font-size: 1.15rem;
+  margin: 0.35rem 0 0.25rem;
+  color: var(--text-primary);
+}
+
+.project-card__location {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
